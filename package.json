@@ -4,7 +4,7 @@
   "description": "Cronômetro com voltas preciso, que sobrevive a recarregar a página, com estatísticas e exportação CSV.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "vite",

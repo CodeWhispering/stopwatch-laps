@@ -2,7 +2,7 @@
 
 # LAP — Cronômetro com voltas
 
-[![Testes](https://github.com/NullVulp/stopwatch-laps/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/stopwatch-laps/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/stopwatch-laps/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/stopwatch-laps/actions/workflows/testes.yml)
 
 Cronômetro preciso com registro de voltas, destaque da melhor e da pior volta, comparação com a média e exportação CSV. O tempo **continua contando mesmo se você recarregar ou fechar a aba**.
 
@@ -71,7 +71,7 @@ stopwatch-laps/
 Requisitos: **Node.js 20+** e npm.
 
 ```bash
-git clone https://github.com/NullVulp/stopwatch-laps.git
+git clone https://github.com/CodeWhispering/stopwatch-laps.git
 cd stopwatch-laps
 npm install
 ```
