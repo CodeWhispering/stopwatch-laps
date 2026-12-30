@@ -1,0 +1,425 @@
+/* Identidade: pista de atletismo — branco, preto, vermelho de largada e números enormes. */
+
+:root {
+  --bg: #f6f5f2;
+  --card: #ffffff;
+  --ink: #0e0e0e;
+  --ink-soft: #6c6a66;
+  --line: #e4e2dc;
+  --red: #e10600;
+  --red-dark: #b80500;
+  --green: #0a8f4a;
+  --green-soft: #e3f4ea;
+  --red-soft: #fde6e5;
+  --sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --digits: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--card);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: center;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.logo i {
+  display: inline-block;
+  width: 26px;
+  height: 6px;
+  margin-left: 6px;
+  background: var(--red);
+  transform: skewX(-20deg);
+  vertical-align: middle;
+}
+
+.keys {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Relógio ---------- */
+
+.clock {
+  margin-top: 26px;
+  padding: 36px 24px 32px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Faixa de pista no topo do cartão, que acende enquanto corre. */
+.clock::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 28px, transparent 28px 36px);
+  transition: background 0.2s;
+}
+
+.app[data-status='running'] .clock::before {
+  background: repeating-linear-gradient(90deg, var(--red) 0 28px, transparent 28px 36px);
+}
+
+.clock__status {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.app[data-status='running'] .clock__status {
+  color: var(--red);
+}
+
+.clock__total {
+  display: block;
+  margin: 8px 0 4px;
+  font-family: var(--digits);
+  font-size: clamp(64px, 16vw, 120px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.clock__lap {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.ctrl {
+  width: 140px;
+  height: 64px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    background 0.15s;
+}
+
+.ctrl:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.ctrl--primary {
+  background: var(--red);
+  color: #fff;
+}
+
+.ctrl--primary:hover {
+  background: var(--red-dark);
+}
+
+.app[data-status='running'] .ctrl--primary {
+  background: var(--ink);
+}
+
+.ctrl--secondary {
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+
+.ctrl--secondary:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.ctrl:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Estatísticas ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stat {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.stat span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stat strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat--best strong {
+  color: var(--green);
+}
+
+.stat--worst strong {
+  color: var(--red);
+}
+
+/* ---------- Voltas ---------- */
+
+.laps {
+  margin-top: 22px;
+}
+
+.laps__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.laps h2 {
+  margin: 0;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.link {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  font-weight: 700;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.link:disabled {
+  color: var(--ink-soft);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.laps__list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lap {
+  display: grid;
+  grid-template-columns: 52px minmax(60px, 1fr) 96px 64px 96px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  animation: drop 0.25s ease;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.lap__number {
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.lap__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ink) calc(var(--ratio) * 100%), var(--line) 0);
+}
+
+.lap__time {
+  font-weight: 700;
+  text-align: right;
+}
+
+.lap__delta {
+  font-size: 13px;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.lap__delta[data-sign='faster'] {
+  color: var(--green);
+}
+
+.lap__delta[data-sign='slower'] {
+  color: var(--red);
+}
+
+.lap__total {
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.lap--best {
+  background: var(--green-soft);
+}
+
+.lap--best .lap__bar {
+  background: linear-gradient(90deg, var(--green) calc(var(--ratio) * 100%), #c8e8d4 0);
+}
+
+.lap--best .lap__number,
+.lap--best .lap__time {
+  color: var(--green);
+}
+
+.lap--worst {
+  background: var(--red-soft);
+}
+
+.lap--worst .lap__bar {
+  background: linear-gradient(90deg, var(--red) calc(var(--ratio) * 100%), #f6c9c7 0);
+}
+
+.lap--worst .lap__number,
+.lap--worst .lap__time {
+  color: var(--red);
+}
+
+.laps__empty {
+  margin: 10px 0 0;
+  padding: 28px 16px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.laps__empty[hidden] {
+  display: none;
+}
+
+.foot {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 600px) {
+  .app {
+    padding: 18px 14px 32px;
+  }
+
+  .keys {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lap {
+    grid-template-columns: 40px minmax(30px, 1fr) 84px 54px;
+    gap: 8px;
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+
+  .lap__total {
+    display: none;
+  }
+
+  .ctrl {
+    width: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
